@@ -1,0 +1,75 @@
+HOW TO UPDATE THE MAJOR RECOMMENDATION QUIZ
+===========================================
+
+You do not need any programming experience to edit the majors, descriptions,
+questions, or rating scores used by this app. Follow the steps below.
+
+
+1. WHERE THE FILES ARE AND WHAT THEY HOLD
+-----------------------------------------
+Inside the main project folder, open the folder named "data".
+You will see two plain-text (.txt) files:
+
+  * data/choices.txt
+      Holds every major's name, its short description, and its 25 rating scores
+      (one score from 1 to 5 for each of the 25 quiz questions).
+
+  * data/question.txt
+      Holds the 25 numbered statements that students rate during the quiz.
+
+
+2. HOW TO OPEN A FILE FOR EDITING
+---------------------------------
+  * On Windows:
+      Right-click the file -> choose "Open with" -> select "Notepad".
+
+  * On Mac:
+      Right-click (or Control-click) the file -> choose "Open With" -> select "TextEdit".
+      (If TextEdit shows a ruler or formatting toolbar, click Format -> Make Plain Text.)
+
+  Do NOT use Microsoft Word or Google Docs, because they add hidden formatting
+  that can break the plain-text file.
+
+
+3. FORMAT RULES AND REAL EXAMPLES
+---------------------------------
+
+A) Rules for data/question.txt
+   Each question sits on its own line and begins with its number in parentheses:
+
+     (number) Question statement
+
+   Real example from data/question.txt:
+     (1) I would choose a career with a higher salary even if the daily work was less interesting to me.
+
+B) Rules for data/choices.txt
+   Each major uses TWO lines in order:
+     Line 1: (number) Major Name: Description of the major.
+     Line 2: 25 whole numbers (1 to 5) separated by commas, matching Questions 1 through 25.
+
+   Real example from data/choices.txt:
+     (1) Accounting: Prepares students with the technical and professional skills for accounting and finance careers and for graduate study (“Department of Accounting”).
+     4, 2, 1, 1, 1, 3, 4, 1, 4, 1, 1, 1, 5, 3, 1, 4, 1, 2, 1, 1, 1, 4, 1, 1, 1
+
+
+4. WHAT NOT TO DO (COMMON MISTAKES TO AVOID)
+--------------------------------------------
+  * DO NOT delete the parentheses "(1)" at the start of a question or major line.
+  * DO NOT remove the colon ":" that separates a major's name from its description.
+  * DO NOT use scores outside 1 to 5 (for example, 0, 7, or -1 are not allowed),
+    and do not type words or decimals like "five" or "3.5".
+  * DO NOT leave fewer or more than one score per question. Because there are
+    25 questions in data/question.txt, every major in data/choices.txt must have
+    exactly 25 comma-separated numbers on its score line.
+  * DO NOT add or delete a question in data/question.txt unless you also add or
+    delete the matching score position on every major's score line in data/choices.txt.
+  * DO NOT rename or move the files out of the "data" folder, and always keep
+    the ".txt" file extension.
+
+
+5. SAVING YOUR CHANGES
+----------------------
+  1. In Notepad or TextEdit, click File -> Save (or press Ctrl+S on Windows / Cmd+S on Mac).
+  2. You do not need to close or restart the Recommendation Engine app.
+  3. The app reloads the data files fresh every time someone clicks "Take Quiz",
+     so your update will show up right away on the very next quiz!

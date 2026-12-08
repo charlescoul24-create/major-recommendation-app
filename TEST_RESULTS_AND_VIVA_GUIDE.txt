@@ -1,0 +1,123 @@
+DELIVERABLE 3 - TEST RESULTS NOTE & VERBAL EXPLANATION (VIVA) GUIDE
+===================================================================
+
+PART A: SHORT NOTE ON ALL REQUIRED TESTS (Ready for Role 4 Turn-In)
+-------------------------------------------------------------------
+
+1. Role 1 Worked Example Test:
+   Tested Question, Choice, and Assessment on the 3-question worked example with
+   user answers [5, 1, 4]:
+     - Nursing:               43 points (57% match)
+     - Environmental Science: 32 points (43% match)
+     - Computer Science:      31 points (41% match)
+   Loaded the real project files (data/choices.txt and data/question.txt) and
+   confirmed 25 questions and 25 choices loaded cleanly.
+
+2. Persona Test (3 Distinct Student Profiles on Full Program):
+   - Persona 1 (Tech / Coding student): Rated software, coding, algorithms, and math
+     statements highest (5) and outdoor/lab statements low (1).
+     -> Result: 1. Computer Science (Top Match), 2. Mathematics, 3. Electrical Engineering.
+   - Persona 2 (Life Sciences / Lab student): Rated living organisms, ecosystems,
+     and laboratory experiment statements highest (5).
+     -> Result: 1. Biology (Top Match), 2. Chemistry, 3. Geography.
+   - Persona 3 (Teaching / Youth Mentorship student): Rated helping others learn
+     new skills, active movement, and encouraging culture statements highest (5).
+     -> Result: 1. Elementary Education (Top Match), 2. Physical Education,
+        3. Sports Administration and Mvt. Education.
+   All three personas placed their expected major at #1 in the top 3.
+
+3. Edit Test (Following HOW_TO_UPDATE.txt):
+   Opened data/choices.txt in Notepad following HOW_TO_UPDATE.txt, updated a major's
+   description and changed one question score, saved the file, and clicked "Take Quiz"
+   in the open app without restarting Python. Because take_quiz_clicked() calls
+   load_data() fresh every time, the updated score and description appeared right away.
+
+4. Broken & Missing File Test:
+   - Missing file test: Renamed data/choices.txt temporarily and clicked "Take Quiz".
+     The app caught the missing file with os.path.exists() and displayed a clear
+     error pop-up naming "data/choices.txt" instead of crashing. Renamed it back
+     and clicked "Take Quiz" again -> resumed working immediately.
+   - Broken format test: Replaced a numeric score with the word "five" in
+     data/choices.txt and clicked "Take Quiz". load_assessment() detected the
+     mismatch inside load_data()'s try/except block and showed the pop-up:
+     "The data files couldn't be loaded. Ask an admin to check the format."
+
+5. Bonus Report Non-Overwrite Test:
+   Entered a student name ("Jordan") on the Results screen and clicked "Save Report"
+   multiple times in a row. Each click saved a separate timestamped file inside the
+   "reports/" folder (e.g., reports/Jordan_2026-12-07_183000.txt and
+   reports/Jordan_2026-12-07_183000_1.txt) without ever overwriting an older report.
+
+
+PART B: 5-MINUTE VERBAL CODE EXPLANATION GUIDE (All Roles + Bonus)
+------------------------------------------------------------------
+
+1. How the Whole Program Connects:
+   - main.py (Role 4) starts the Tkinter root window. At startup—and every time the
+     user clicks "Take Quiz"—load_data() checks that data/choices.txt and
+     data/question.txt exist and calls load_assessment() from assessment.py (Role 1).
+   - load_assessment() calls load_choices() (choice_loader.py) and
+     load_questions_and_scores() (score_loader.py), then wraps the raw strings and
+     score lists into Question and Choice objects inside one Assessment object.
+   - main.py passes (root, assessment) into open_quiz() in quiz_screen.py (Role 2).
+   - quiz_screen.py shows one question at a time using a shared tk.IntVar (selected).
+     After the 25th answer, next_question() calls show_results(quiz_window,
+     current_assessment, answers) in results_screen.py (Role 3).
+   - results_screen.py clears the quiz window, calls assessment.top_matches(answers),
+     displays the top 3 Choice cards with choice.match_percent(answers), and lets
+     the user save a report using build_report() and save_report() from report.py.
+
+2. Inputs, Outputs, and Data Types by File:
+   - Question.__init__(text: str) -> None
+       Stores self.text (str).
+   - Choice.__init__(name: str, description: str, scores: list[int]) -> None
+       Stores .name, .description, and .scores.
+   - Choice.score(answers: list[int]) -> int
+       Dot-product loop: multiplies answers[i] * self.scores[i] for each question and
+       adds them into total.
+   - Choice.match_percent(answers: list[int]) -> int
+       Divides self.score(answers) by (25 * len(answers)) — because max answer 5 times
+       max weight 5 is 25 per question — multiplies by 100, and rounds to an int.
+   - Assessment.top_matches(answers: list[int], count: int = 3) -> list[tuple]
+       Builds [(choice.score(answers), choice), ...], sorts descending with
+       key=get_total (so ties between two Choice objects never crash Python), and
+       returns ranked[:count].
+   - load_assessment(choices_path: str, questions_path: str) -> Assessment
+       Reads files via loaders, validates counts, and returns an Assessment object.
+   - open_quiz(root: tk.Tk, assessment: Assessment) -> None
+       Resets answers=[] and index=0, builds the Toplevel quiz UI, calls show_question().
+   - show_question() -> None
+       Updates counter_label ("Question X of 25"), question_label, progress bar, and
+       resets selected.set(0) so no radio option stays pre-selected.
+   - next_question() -> None
+       Reads selected.get(). If 0, shows "Pick an answer first." pop-up and returns.
+       Otherwise appends to answers, increments index, and either calls show_question()
+       or hands off to show_results().
+   - show_results(window: tk.Toplevel, assessment: Assessment, answers: list[int]) -> None
+       Destroys old quiz widgets in window, renders top 3 matches, and provides
+       Save Report + Close buttons.
+   - build_report(user_name: str, assessment: Assessment, answers: list[int]) -> str
+       Formats the user's name, top 3 matches, and all 25 question ratings into a str.
+   - save_report(report_text: str, user_name: str, folder: str) -> str
+       Creates folder with os.makedirs(folder, exist_ok=True), builds a timestamped
+       filename with datetime.now().strftime("%Y-%m-%d_%H%M%S"), adds a counter suffix
+       if needed so it never overwrites, writes UTF-8 text, and returns the saved path.
+
+3. Common Instructor "What If / Change" Questions & Exact Answers:
+   - Q: "How would you show the top 5 matches instead of the top 3?"
+     A: In results_screen.py, change `assessment.top_matches(answers)` to
+        `assessment.top_matches(answers, count=5)` (or change the default parameter
+        `count: int = 3` to `count: int = 5` in Assessment.top_matches in assessment.py).
+   - Q: "Why do we need `key=get_total` when sorting `ranked` in `top_matches`?"
+     A: Each tuple is `(total, choice)`. If two majors tie with the same `total`, Python's
+        default tuple sort would try to compare the second item (`Choice < Choice`),
+        which raises a `TypeError`. Using `key=get_total` tells Python to sort only by
+        `pair[0]` (the integer score).
+   - Q: "Why do admin edits to data/choices.txt appear without restarting the app?"
+     A: Because `take_quiz_clicked()` in `main.py` calls `load_data()` every single time
+        the user clicks "Take Quiz", reading the `.txt` files fresh from disk.
+   - Q: "How do the 5 rating buttons clear between questions?"
+     A: All 5 `tk.Radiobutton` widgets share one `tk.IntVar` (`selected`) with values 1..5.
+        Calling `selected.set(0)` in `show_question()` unselects all 5 buttons because
+        none of them has value 0, and lets `next_question()` check `if selected.get() == 0`
+        to block empty answers.
