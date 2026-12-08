@@ -1,0 +1,50 @@
+(1) Accounting: Prepares students with the technical and professional skills for accounting and finance careers and for graduate study (“Department of Accounting”).
+4, 2, 1, 1, 1, 3, 4, 1, 4, 1, 1, 1, 5, 3, 1, 4, 1, 2, 1, 1, 1, 4, 1, 1, 1
+(2) Biology: The study of living organisms and life processes, preparing students for health professions, research, or graduate school.
+2, 3, 2, 2, 3, 3, 2, 1, 2, 2, 5, 5, 1, 2, 1, 3, 2, 2, 5, 4, 1, 2, 2, 5, 5
+(3) Chemistry: The study of matter, its properties, and its reactions, for careers in labs, industry, medicine, or research.
+3, 4, 2, 2, 3, 3, 3, 2, 3, 4, 5, 3, 1, 2, 2, 3, 2, 2, 4, 2, 2, 3, 4, 5, 3
+(4) Civil Engineering: Gives a foundation in the planning, design, and management of civil infrastructure and service systems (“School of Engineering”).
+4, 4, 2, 3, 4, 3, 4, 2, 3, 3, 2, 1, 1, 5, 5, 3, 1, 2, 2, 3, 2, 3, 3, 2, 1
+(5) Computer Science: Teaches students to apply computer science and mathematics to analyze and design computing solutions (“Department of Computer Science”).
+4, 5, 2, 3, 1, 3, 4, 5, 4, 2, 1, 1, 1, 3, 2, 4, 2, 2, 1, 1, 5, 4, 2, 1, 1
+(6) Economics: Examines how individuals, businesses, and governments allocate scarce resources and make decisions.
+4, 2, 1, 2, 1, 3, 4, 2, 5, 1, 1, 1, 3, 3, 1, 5, 1, 3, 1, 3, 2, 5, 1, 1, 1
+(7) Electrical Engineering: Covers communications systems, signal processing, controls and automation, data engineering, and computer engineering through a design-focused curriculum (“School of Engineering”).
+4, 5, 2, 3, 2, 3, 4, 4, 3, 4, 2, 1, 1, 3, 5, 3, 2, 2, 2, 1, 4, 3, 4, 2, 1
+(8) Elementary Education: A B.S. program leading to Maryland teaching certification for grades 1-6 (“Elementary Education”).
+1, 2, 5, 4, 5, 4, 1, 1, 1, 1, 1, 2, 1, 3, 1, 2, 5, 4, 2, 2, 1, 1, 1, 1, 2
+(9) English: Develops skills in literature, writing, and critical analysis for careers in teaching, publishing, law, and communications.
+1, 1, 3, 5, 2, 3, 1, 1, 1, 1, 1, 1, 1, 3, 1, 2, 4, 5, 1, 2, 1, 1, 1, 1, 1
+(10) Entrepreneurship: Builds the skills needed to create and operate your own business (“Undergraduate Programs”).
+5, 3, 2, 5, 3, 3, 4, 2, 3, 1, 1, 1, 3, 5, 2, 3, 2, 4, 1, 1, 2, 3, 1, 1, 1
+(11) Family and Consumer Sciences: The department’s mission is to enhance the quality of family life in the communities Morgan serves (“Family and Consumer Sciences”).
+2, 2, 4, 4, 4, 4, 2, 1, 1, 1, 2, 3, 3, 3, 2, 2, 4, 3, 2, 2, 1, 1, 1, 2, 3
+(12) Finance: Prepares students for entry-level positions across all areas of finance (“Bachelor of Science in Finance”).
+5, 2, 1, 2, 1, 3, 5, 2, 5, 1, 1, 1, 4, 3, 1, 5, 1, 2, 1, 1, 2, 5, 1, 1, 1
+(13) Geography: Morgan appears to offer geography as a minor rather than a major, so confirm this in your catalog (“Department of History, Geography, and Museum Studies”).
+2, 3, 2, 3, 5, 3, 2, 2, 2, 2, 2, 3, 1, 3, 2, 4, 2, 3, 5, 5, 2, 2, 2, 2, 3
+(14) History: A B.A. with tracks in General History, African/African-American History, and International History and Diplomacy (“History”).
+1, 2, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 3, 1, 2, 3, 4, 2, 2, 1, 1, 1, 1, 1
+(15) Industrial Engineering: Focuses on optimizing systems, minimizing costs, maximizing productivity, and improving quality (“School of Engineering”).
+4, 4, 2, 3, 3, 3, 4, 3, 4, 2, 1, 1, 2, 5, 4, 5, 2, 2, 1, 1, 3, 4, 2, 1, 1
+(16) Marketing: Prepares students for careers in promotion, distribution, research, sales, and marketing policy (“Undergraduate Programs”).
+4, 2, 2, 5, 3, 3, 4, 1, 2, 1, 1, 1, 2, 4, 1, 4, 2, 5, 1, 1, 1, 2, 1, 1, 1
+(17) Mathematics: Studies abstract structures, problem-solving, and quantitative reasoning, for careers in analytics, teaching, research, or graduate study.
+3, 5, 3, 2, 1, 3, 3, 4, 5, 4, 1, 1, 1, 2, 2, 5, 3, 2, 1, 1, 4, 5, 4, 1, 1
+(18) Mechatronics: A B.S. covering AI, cybersecurity, machine learning, IoT, cloud computing, and robotics to design smart systems and products (“Mechatronics at Morgan”).
+4, 5, 2, 4, 2, 3, 4, 4, 2, 3, 2, 1, 1, 3, 5, 3, 2, 2, 2, 1, 4, 2, 3, 2, 1
+(19) Physical Education: Renamed from Physical Education in July 2024, with a curriculum focused on kinesiology, exercise physiology, and health (“Morgan State University Students Win”; “Physical Education”).
+1, 2, 5, 3, 5, 4, 1, 1, 1, 1, 1, 3, 1, 3, 1, 2, 5, 3, 2, 3, 1, 1, 1, 1, 3
+(20) Physics: Studies matter, energy, and the fundamental laws of nature, for careers in research, engineering, or teaching.
+3, 5, 2, 2, 1, 3, 3, 3, 4, 5, 4, 1, 1, 2, 3, 4, 2, 2, 3, 1, 3, 4, 5, 4, 1
+(21) Sports Administration and Mvt. Education: Prepares students for careers in sports administration, coaching, fitness leadership, and movement education.
+2, 2, 4, 4, 4, 4, 3, 1, 2, 1, 1, 2, 3, 5, 1, 3, 4, 4, 1, 2, 1, 2, 1, 1, 2
+(22) Supply Chain: Provides interdisciplinary knowledge and skills for careers as supply chain leaders in a global environment (“Department of Information Science & Systems”).
+4, 3, 1, 2, 3, 3, 4, 2, 3, 1, 1, 1, 3, 5, 2, 5, 1, 2, 1, 1, 2, 3, 1, 1, 1
+(23) Teaching Dual Certification: I couldn’t find a Morgan page for this exact name; the closest match is a 5-year B.S./B.A. plus M.A.T. dual degree (“Dual Degree”).
+1, 2, 5, 3, 4, 4, 1, 1, 1, 1, 1, 2, 1, 4, 1, 2, 5, 4, 2, 2, 1, 1, 1, 1, 2
+(24) Theatre: A B.A. that prepares aspiring professional practitioners, with an emphasis on African-American theatre and drama (“Theatre Arts”).
+1, 1, 3, 5, 5, 4, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 3, 5, 1, 1, 1, 1, 1, 1, 1
+(25) Transportation Systems: Prepares students for entry-level roles in transportation planning, systems analysis, management, and logistics (“Transportation & Urban Infrastructure Studies”).
+4, 3, 1, 2, 3, 3, 4, 3, 3, 1, 1, 1, 2, 5, 4, 5, 1, 2, 2, 3, 3, 3, 1, 1, 1
